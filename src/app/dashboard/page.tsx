@@ -19,7 +19,7 @@ import {
 import { applications } from "@/lib/data";
 
 export default function DashboardPage() {
-  const [selectedApp, setSelectedApp] = useState<string | undefined>(undefined);
+  const [selectedApp, setSelectedApp] = useState<string>("Maestros HIB");
 
   const appKeys = Object.keys(applications);
 

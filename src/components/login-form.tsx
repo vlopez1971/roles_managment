@@ -64,8 +64,8 @@ export function LoginForm() {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <CardHeader>
-            <CardTitle className="text-2xl">Login</CardTitle>
-            <CardDescription>Enter your credentials to access your account. Hint: use the default values.</CardDescription>
+            <CardTitle className="text-2xl">Iniciar Sesión</CardTitle>
+            <CardDescription>Usa las credenciales por defecto para entrar.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-4">
             <FormField
@@ -86,7 +86,7 @@ export function LoginForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel>Contraseña</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="password" {...field} />
                   </FormControl>
@@ -98,7 +98,7 @@ export function LoginForm() {
           <CardFooter>
             <Button type="submit" className="w-full" disabled={isPending}>
               <LogIn className="mr-2 h-4 w-4" />
-              {isPending ? "Signing In..." : "Sign In"}
+              {isPending ? "Iniciando sesión..." : "Iniciar Sesión"}
             </Button>
           </CardFooter>
         </form>
