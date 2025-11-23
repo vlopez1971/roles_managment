@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
-import { permissionsData } from "@/lib/data";
+import { useState, useMemo, useCallback, useEffect } from "react";
+import { applications } from "@/lib/data";
 import type { PermissionNode } from "@/types";
 import { TreeNode } from "./tree-node";
 
@@ -9,13 +9,27 @@ type CheckedState = {
   [key: string]: boolean;
 };
 
-export function PermissionsTree() {
+type PermissionsTreeProps = {
+    application: string;
+};
+
+export function PermissionsTree({ application }: PermissionsTreeProps) {
   const [checked, setChecked] = useState<CheckedState>({});
-  const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({
-    "1": true,
-    "2": true,
-    "3": true,
-  });
+  const [expanded, setExpanded] = useState<{ [key: string]: boolean }>({});
+
+  const permissionsData = applications[application] || [];
+
+  useEffect(() => {
+    // Reset state when application changes
+    setChecked({});
+    setExpanded(
+      permissionsData.reduce((acc, node) => {
+        acc[node.id] = true;
+        return acc;
+      }, {} as { [key: string]: boolean })
+    );
+  }, [application, permissionsData]);
+
 
   const { parentMap, allNodeIds } = useMemo(() => {
     const parentMap = new Map<string, string>();
@@ -32,7 +46,7 @@ export function PermissionsTree() {
     }
     permissionsData.forEach(node => traverse(node));
     return { parentMap, allNodeIds };
-  }, []);
+  }, [permissionsData]);
 
   const handleCheck = useCallback((nodeId: string, isChecked: boolean) => {
     setChecked(prev => {

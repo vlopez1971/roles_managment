@@ -3,3 +3,7 @@ export interface PermissionNode {
   label: string;
   children?: PermissionNode[];
 }
+
+export interface ApplicationPermissions {
+  [key: string]: PermissionNode[];
+}
